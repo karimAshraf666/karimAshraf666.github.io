@@ -11,6 +11,8 @@ FIELDS = {
 }
 
 RESOURCE_FIELDS = {
+ 'creative-tools-video': [('Repeated output','Which visual format needs several deliberate variations?'),('Output contract','Record final dimensions, content, editable source and export type.'),('Human controls','Which few parameters should a designer steer, and why?'),('Workspace boundary','What belongs in the control app versus the exported design?'),('Review','Inspect several variations at final size, including awkward real content.'),('Tool choice','Can the current project tools do this? Treat starter libraries as optional.')],
+ 'skill-creative-tool-builder': [('Output and authority','Name the final asset and existing brand or project rules.'),('Useful controls','Choose only parameters a human needs to steer.'),('Small working tool','Make one real output before expanding the interface.'),('Variation test','Try distinct settings and difficult content.'),('Separate inspection','Capture the workspace and inspect the export at final size.'),('Keep or refine','Save the best preset and remove controls that did not help.')],
  "oil-ui-source": [["Review mode","Choose read-only review, polish, redesign or exploration."],["Visual evidence","Record screenshot, viewport, state and concrete visual finding."],["Task evidence","Record the goal, actions and actual resulting state; label untested steps."],["Next correction","Name location, evidence, consequence and the smallest useful next check."]],
  "dimensional-drawing-source": [["Measurement provenance","Name source revision, scale, viewport and declared versus observed values."],["Dimension codes","Connect every code to one table row; leave unknown source values TBD."],["Geometry check","Verify formulas and content-dependent HUG/FLEX/FILL rules."]],
  "awwwards-mcp-source": [["Reference fit","Name audience, task and the visual mechanism worth studying."],["Observed behavior","Separate live/video motion evidence from static screenshots and inference."],["Transfer and leave-out","Record what to adapt and which marks, assets and product assumptions to leave behind."],["Tool boundary","Use public research when sufficient. Any connector setup needs its own execution/access review."]],
@@ -33,6 +35,8 @@ RESOURCE_FIELDS = {
 }
 
 RESOURCE_LINKS = {
+ 'creative-tools-video': [('Workspace and output comparison (11:28)','https://www.youtube.com/watch?v=yXkJ85hvC5k&t=688s'),('Adapted skill','../skills/creative-tool-builder/SKILL.md'),('Optional Toolcraft source','https://github.com/pixel-point/toolcraft')],
+ 'skill-creative-tool-builder': [('Visual source and observed examples','https://www.youtube.com/watch?v=yXkJ85hvC5k'),('Optional Toolcraft source','https://github.com/pixel-point/toolcraft')],
  "oil-ui-source": [["Adapted review method","../skills/design-loop/references/screenshot-and-flow-review.md"], ["Source review and limits", "design-source-adoption.md"]],
  "dimensional-drawing-source": [["Dimensional specification skill","../skills/ui-dimensional-spec/SKILL.md"],["Requested animation recipe","../skills/motion-graphics/references/dimensional-spec-motion.md"], ["Source review and limits", "design-source-adoption.md"]],
  "awwwards-mcp-source": [["Public research recipe and connector boundaries","awwwards-research.md"], ["Source review and limits", "design-source-adoption.md"]],

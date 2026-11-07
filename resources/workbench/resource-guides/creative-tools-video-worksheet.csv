@@ -1,0 +1,12 @@
+﻿Section,Prompt,Response,Evidence,Owner,Next action
+Reference,"A visual walkthrough of small design apps for procedural graphics, branded covers and UI states, with a clear distinction between the control workspace and exported design.",https://www.youtube.com/watch?v=yXkJ85hvC5k,,,
+Team exercise,"Name one output and its export contract, build only the controls that matter, then inspect several exported variations at final size.",,,,
+Review title,Name the bounded task.,,,,
+Owner and partners,"Who will do the work, review it and maintain the outcome?",,,,
+Repeated output,Which visual format needs several deliberate variations?,,,,
+Output contract,"Record final dimensions, content, editable source and export type.",,,,
+Human controls,"Which few parameters should a designer steer, and why?",,,,
+Workspace boundary,What belongs in the control app versus the exported design?,,,,
+Review,"Inspect several variations at final size, including awkward real content.",,,,
+Tool choice,Can the current project tools do this? Treat starter libraries as optional.,,,,
+Decision and next action,"What is agreed, what remains open, who owns it and when will it be reviewed?",,,,

@@ -83,8 +83,10 @@ resources.extend(claude_references)
 claude_resource_ids = {r[0] for r in [*claude_skills, *claude_references]}
 claude_skill_folders = dict(zip([r[0] for r in claude_skills], ['claude-workflow','agent-task-brief','agent-context-handoff','agent-extension-review']))
 
-# Five source videos and their reusable adaptations, reviewed November 2, 2026.
+# Source videos and reusable adaptations, reviewed November 2–7, 2026.
 video_integration_resources = [
+ ('creative-tools-video','Build design tools with AI','Articles & guidance','commerce saas ai shared','A visual walkthrough of small design apps for procedural graphics, branded covers and UI states, with a clear distinction between the control workspace and exported design.','Use when a repeated visual task needs human-steered variation. The examples are methods, not a framework requirement.','Name one output and its export contract, build only the controls that matter, then inspect several exported variations at final size.','Public video; Toolcraft is an optional separate tool, not installed by this resource','https://www.youtube.com/watch?v=yXkJ85hvC5k'),
+ ('skill-creative-tool-builder','Creative tool builder skill','AI skills','commerce saas ai shared','Build a compact interactive design workspace for repeatable visual output while keeping a human in control of the important choices.','Use for procedural graphics, branded asset makers, motion controls and UI state explorers.','Make one working output, vary the controls, and review the exported result separately from the workspace.','Free SKILL.md; no required API key or new runtime','https://karimashraf666.github.io/resources/workbench/skills/creative-tool-builder/SKILL.md'),
  ('coded-motion-video','Rendering and iterating coded motion','Articles & guidance','commerce saas ai shared','Tyler Mommsen on choosing a renderer, writing a motion brief and revising specific details.','Use when a coded promo needs an explicit export method or a more useful creative brief. Framework APIs and licensing need their own checks.','Write the renderer, dimensions, timing and inspection checks for one scene; mark which assets and creative decisions are already approved.','Public video; named tools and generation services have separate requirements','https://www.youtube.com/watch?v=2moKxAZjwCE'),
  ('product-context-video','Product decisions across markets','Articles & guidance','banking saas commerce ai shared','A Hatch talk about adapting product decisions to local workflows and reading beyond feedback labels or blended metrics.','Use when a competitor approach or pooled feedback may hide important context differences. Treat the talk\'s company stories as examples.','Read the raw feedback for one decision, compare relevant groups on compatible measures, and record what would change the recommendation.','Public talk; examples do not establish national traits or legal requirements','https://www.youtube.com/watch?v=NBeXbCG5IbQ'),
  ('notion-craft-video','How Notion designs products quickly','Articles & guidance','saas ai shared','Randy J. Hunt on craft, ownership and shorter cycles of learning and delivery at Notion.','Use when choosing between a quick learning test and a committed product improvement. A realistic prototype still needs a clear status.','Choose one small action, label it as learning or delivery, and define the evidence or release checks it needs.','Public Hatch talk; Notion\'s internal setup is an example, not a tool requirement','https://www.youtube.com/watch?v=8odhmX32w2M'),
@@ -98,6 +100,7 @@ resources.extend(video_integration_resources)
 video_integration_ids = {r[0] for r in video_integration_resources} | {'skill-motion-graphics'}
 packaged_skill_folders = {
     **claude_skill_folders,
+    'skill-creative-tool-builder': 'creative-tool-builder',
     'skill-motion-graphics': 'motion-graphics',
     'skill-brand-art-direction': 'brand-art-direction',
     'skill-product-context': 'product-context-review',
@@ -337,8 +340,8 @@ for name, text in templates.items():
     (KIT / name).write_text(text, encoding='utf-8')
 
 packages = build_resource_packages(KIT, resources)
-catalog = [dict(zip(['id','name','type','industries','purpose','when','practice','access','url'], r)) | packages[i] | ({'checked':'2026-11-05'} if r[0] in design_source_ids else {'checked':'2026-11-02'} if r[0] in video_integration_ids else {'checked':'2026-10-15'} if r[0] in claude_resource_ids else {}) for i,r in enumerate(resources)]
-(KIT / 'resource-catalog.json').write_text(json.dumps({'checked':'2026-10-12','catalogUpdated':'2026-11-05','resources':catalog}, indent=2, ensure_ascii=False), encoding='utf-8')
+catalog = [dict(zip(['id','name','type','industries','purpose','when','practice','access','url'], r)) | packages[i] | ({'checked':'2026-11-07'} if r[0] in {'creative-tools-video','skill-creative-tool-builder'} else {'checked':'2026-11-05'} if r[0] in design_source_ids else {'checked':'2026-11-02'} if r[0] in video_integration_ids else {'checked':'2026-10-15'} if r[0] in claude_resource_ids else {}) for i,r in enumerate(resources)]
+(KIT / 'resource-catalog.json').write_text(json.dumps({'checked':'2026-10-12','catalogUpdated':'2026-11-07','resources':catalog}, indent=2, ensure_ascii=False), encoding='utf-8')
 with (KIT / 'resource-catalog.csv').open('w', newline='', encoding='utf-8-sig') as f:
     writer = csv.writer(f)
     writer.writerow(['Resource','Type','Industries','Purpose','When to use','Team practice','Access','Source URL','Human worksheet','CSV template','AI agent guide'])

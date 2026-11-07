@@ -1,6 +1,6 @@
 {
   "checked": "2026-10-12",
-  "catalogUpdated": "2026-11-05",
+  "catalogUpdated": "2026-11-07",
   "resources": [
     {
       "id": "confirmation",
@@ -836,6 +836,36 @@
       "csvTemplate": "resource-guides/claude-mcp-worksheet.csv",
       "agentGuide": "resource-guides/claude-mcp-agent.md",
       "checked": "2026-10-15"
+    },
+    {
+      "id": "creative-tools-video",
+      "name": "Build design tools with AI",
+      "type": "Articles & guidance",
+      "industries": "commerce saas ai shared",
+      "purpose": "A visual walkthrough of small design apps for procedural graphics, branded covers and UI states, with a clear distinction between the control workspace and exported design.",
+      "when": "Use when a repeated visual task needs human-steered variation. The examples are methods, not a framework requirement.",
+      "practice": "Name one output and its export contract, build only the controls that matter, then inspect several exported variations at final size.",
+      "access": "Public video; Toolcraft is an optional separate tool, not installed by this resource",
+      "url": "https://www.youtube.com/watch?v=yXkJ85hvC5k",
+      "humanTemplate": "resource-guides/creative-tools-video-worksheet.html",
+      "csvTemplate": "resource-guides/creative-tools-video-worksheet.csv",
+      "agentGuide": "resource-guides/creative-tools-video-agent.md",
+      "checked": "2026-11-07"
+    },
+    {
+      "id": "skill-creative-tool-builder",
+      "name": "Creative tool builder skill",
+      "type": "AI skills",
+      "industries": "commerce saas ai shared",
+      "purpose": "Build a compact interactive design workspace for repeatable visual output while keeping a human in control of the important choices.",
+      "when": "Use for procedural graphics, branded asset makers, motion controls and UI state explorers.",
+      "practice": "Make one working output, vary the controls, and review the exported result separately from the workspace.",
+      "access": "Free SKILL.md; no required API key or new runtime",
+      "url": "https://karimashraf666.github.io/resources/workbench/skills/creative-tool-builder/SKILL.md",
+      "humanTemplate": "resource-guides/skill-creative-tool-builder-worksheet.html",
+      "csvTemplate": "resource-guides/skill-creative-tool-builder-worksheet.csv",
+      "agentGuide": "resource-guides/skill-creative-tool-builder-agent.md",
+      "checked": "2026-11-07"
     },
     {
       "id": "coded-motion-video",
