@@ -199,6 +199,31 @@ video_covers = {
     'cannon-design-video': 'A loupe examining a red accent on a paper grid',
 }
 december_ids = set(video_covers) | {'skill-product-context', 'skill-design-loop', 'skill-brand-art-direction'}
+workflow_covers = {
+    'skill-website-craft': 'A layered paper model of a web page',
+    'skill-design-loop': 'Two overlapping proofs joined by a blue ring',
+    'skill-design-dna': 'A blue helix stencil and two matching proofs',
+    'skill-agent-system': 'A grid of modular tiles with one blue piece',
+    'skill-component-crd': 'A mechanical switch laid out as separate parts',
+    'skill-scroll-craft': 'A blue paper strip rising into three folds',
+    'skill-humanizer': 'A red pencil resting on marked-up copy',
+    'skill-refero': 'Architecture contact prints with a red reference tab',
+    'skill-motion-graphics': 'Blue disks tracing a rising motion path',
+    'skill-ai-film': 'A red film reel and a curved strip of film',
+    'skill-film-joey': 'Miniature filmmaking tools arranged in a tray',
+    'skill-claude-workflow': 'Three document plates connected by a blue thread',
+    'skill-task-brief': 'A blank checklist clipped to a drafting card',
+    'skill-context-handoff': 'A blue index card spanning two cream boxes',
+    'skill-extension-review': 'A graphite plug aligned with a matching socket',
+    'skill-creative-tool-builder': 'Blue sliders beside a radial paper print',
+    'skill-brand-art-direction': 'One blue paper mark shown in three applications',
+    'skill-product-context': 'Blue acetate layers over two mapped routes',
+    'skill-ui-dimensional-spec': 'A caliper measuring a blue component',
+    'workflow-states': 'Blue states connected by branching paths',
+    'workflow-evidence': 'Four marked slips pinned to a shared blue line',
+    'workflow-review': 'An inspection frame over a paper prototype',
+    'workflow-handoff': 'A white component fitted into a blue drafting tray',
+}
 packaged_skill_folders.update({
     "skill-ui-dimensional-spec": "ui-dimensional-spec",
     "skill-design-loop": "design-loop",
@@ -392,10 +417,13 @@ for folder in packaged_skill_folders.values():
 
 def esc(s): return html.escape(s, quote=True)
 
-def cover_markup(resource_id):
-    if resource_id not in video_covers:
+def cover_markup(resource_id, compact=False):
+    alt = workflow_covers.get(resource_id) or video_covers.get(resource_id)
+    if not alt:
         return ''
-    return f'<img class="bench-cover" src="assets/workbench/{resource_id}.webp" alt="{esc(video_covers[resource_id])}" width="900" height="384" loading="lazy" decoding="async" />'
+    decorative = ' aria-hidden="true"' if compact else ''
+    width, height = (450, 192) if compact else (900, 384)
+    return f'<img class="bench-cover" src="assets/workbench/{resource_id}.webp" alt="{esc(alt)}"{decorative} width="{width}" height="{height}" loading="lazy" decoding="async" />'
 
 cards = '\n'.join(f'''<article class="bench-card bench-resource" data-resource="{r[0]}" data-type="{esc(r[2])}" data-industries="{r[3]}"{' data-video' if is_video(r) else ''}>
  {cover_markup(r[0])}<p class="eyebrow">{'Video' if is_video(r) else esc(r[2])}</p><h3>{esc(r[1])}</h3><p>{esc(r[4])}</p>
@@ -411,7 +439,7 @@ for resource in resources:
     package_link = f'<a href="resources/workbench/skill-downloads/{folder}.zip" download>Skill ZIP ↓<span class="visually-hidden">: {esc(title)}</span></a>'
     cards = cards.replace(save_button, package_link + save_button)
 
-prompt_html = '\n'.join(f'''<details class="bench-prompt"><summary>{esc(p[1])}<small>{esc(p[2])}</small></summary><div class="bench-prompt-body"><pre id="prompt-{p[0]}">{esc(p[3])}</pre><p><strong>Human check:</strong> {esc(p[4])}</p><button class="bench-copy" type="button" data-copy="prompt-{p[0]}" hidden>Copy prompt</button></div></details>''' for p in prompts)
+prompt_html = '\n'.join(f'''<details class="bench-prompt"><summary>{cover_markup(f'workflow-{p[0]}', compact=True)}<span>{esc(p[1])}<small>{esc(p[2])}</small></span></summary><div class="bench-prompt-body"><pre id="prompt-{p[0]}">{esc(p[3])}</pre><p><strong>Human check:</strong> {esc(p[4])}</p><button class="bench-copy" type="button" data-copy="prompt-{p[0]}" hidden>Copy prompt</button></div></details>''' for p in prompts)
 
 template_links = [
  ('decision-record.md','Decision record','Align on options, tradeoffs, ownership and a review date.','MD'),
@@ -471,8 +499,8 @@ page = page.replace('Each resource includes a use case and a practical way to ap
 page = page.replace('<p>Industry patterns, useful articles, UI kits and tools. ', '<p>Industry patterns, useful articles, UI kits, tools and AI design skills. ')
 page = page.replace('<a href="resources/workbench/README.md">Read the kit guide</a>', '<a href="resources/workbench/README.md">Read the kit guide</a><a href="resources/workbench/AGENT-INDEX.md">Browse AI agent guides →</a>')
 page = simplify_workbench(page)
-for asset in ('workbench.css', 'workbench.js'):
-    page = re.sub(rf'{re.escape(asset)}\?v=[^"]+', f'{asset}?v=20261202', page)
+for asset, version in (('workbench.css', '20261202b'), ('workbench.js', '20261202')):
+    page = re.sub(rf'{re.escape(asset)}\?v=[^"]+', f'{asset}?v={version}', page)
 (ROOT / 'workbench.html').write_text(page, encoding='utf-8')
 
 # Add a consistent entry point without overwriting prior task changes.

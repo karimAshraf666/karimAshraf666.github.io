@@ -15,7 +15,7 @@ The 2 November 2026 update adds source videos from Tyler Mommsen, Paula Scher, t
 
 ## Maintenance
 
-The 2 December 2026 playlist review added five video references and updated three existing skills. The covers in `assets/workbench/` are original editorial illustrations generated for the new references. The brief pairs each topic with a physical object on warm silver paper: a flight path and measurement bars, two interface plates, torn print offcuts, mechanical controls, and a loupe on a design grid. Covers are decorative. Titles, links, and exercises remain in text.
+The 2 December 2026 playlist review added five video references and updated three existing skills. The original covers in `assets/workbench/` pair each topic with a physical object on warm silver or ivory paper. The full collection includes 19 skill covers, four reusable prompt illustrations and the five video covers. Titles, links and exercises remain in text.
 
 Run `python scripts/build_workbench.py` after changing resources or templates in that file. `scripts/workbench_resource_packages.py` generates the human/agent packages. The builder regenerates workbench.html, resource files, catalogs and the ZIP; it does not change scoped CSS or JavaScript. It adds the navigation link only when missing. Preserve independent portfolio changes.
 

@@ -30,8 +30,8 @@ html:has(body.bench-page) .bench-section { scroll-margin-top: 0; }
 .bench-card h3 { margin: 14px 0 12px; font: 500 26px/1.18 var(--serif); letter-spacing: -.02em; }
 .bench-card p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
 .bench-card .eyebrow { font-size: 10px; color: var(--bench-green); }
-.bench-resource[data-video] .eyebrow { margin-bottom: 0; }
-.bench-resource[data-video] h3 { margin-top: var(--wb-s2); }
+.bench-cover + .eyebrow { margin-bottom: 0; }
+.bench-cover + .eyebrow + h3 { margin-top: var(--wb-s2); }
 .bench-card .bench-rule { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
 .bench-card .bench-rule strong { color: var(--ink); }
 .bench-stack { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -88,8 +88,16 @@ html:has(body.bench-page) .bench-section { scroll-margin-top: 0; }
 .bench-template small { display: block; color: var(--muted); font-size: 13px; margin-top: 6px; }
 .bench-template > span:last-child { font: 500 12px var(--mono); color: var(--bench-green); }
 .bench-prompt { margin-top: 18px; border: 1px solid var(--line); background: var(--white); border-radius: 16px; }
-.bench-prompt summary { cursor: pointer; padding: 24px; font-weight: 600; font-size: 18px; }
+.bench-prompt summary { display: grid; grid-template-columns: clamp(var(--wb-s14),20vw,calc(2 * var(--wb-s16))) minmax(0,1fr) auto; align-items: center; gap: var(--wb-s4); list-style: none; cursor: pointer; padding: var(--wb-s4) var(--wb-s6); font-weight: 600; font-size: 18px; }
+.bench-prompt summary::-webkit-details-marker { display: none; }
+.bench-prompt summary:focus-visible { outline: var(--wb-focus) solid var(--wb-accent); outline-offset: var(--wb-s1); border-radius: var(--wb-radius); }
+.bench-prompt summary .bench-cover { aspect-ratio: 2 / 1; object-fit: cover; margin: 0; border-radius: var(--wb-s2); }
+.bench-prompt summary::after { content: ""; width: var(--wb-s2); height: var(--wb-s2); margin-right: var(--wb-s1); border: solid currentColor; border-width: 0 var(--wb-focus) var(--wb-focus) 0; transform: rotate(45deg); }
+.bench-prompt[open] summary::after { transform: rotate(225deg); }
 .bench-prompt summary small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 6px; }
+@media (max-width: 600px) {
+  .bench-prompt summary { gap: var(--wb-s3); padding-inline: var(--wb-s4); font-size: var(--wb-type-base); }
+}
 .bench-prompt-body { padding: 0 24px 24px; }
 .bench-prompt-body pre { font: 400 13px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; padding: 20px; margin: 0 0 18px; background: var(--paper); border-radius: 8px; }
 .bench-prompt-body p { color: var(--muted); font-size: 14px; }

@@ -52,3 +52,7 @@ The four skill entrypoints passed the skill-creator validator. A separate read-o
 ## 2026-11-05: Workbench resource additions
 
 Content and download additions use existing resource cards and category navigation; no visual system changes. Sequential self-review checked copy clarity, source attribution and download completeness. Local Chromium captures at 1440px and 390px show dimensional-source and skill results without horizontal overflow. Search returns two matching cards and the skill ZIP link resolves locally; all six new resource IDs exist. No runtime exceptions observed. Existing screenshots/navigation are otherwise unchanged. These were self-review passes, not independent agent reviews.
+
+## 2026-12-02: Skill and workflow artwork
+
+The existing Workbench video covers set the reference for materials, lighting and crop. A contact sheet was reviewed to check that each of the 23 new subjects was distinct at thumbnail size. Desktop skill cards were inspected at 1440px and the reusable prompt list at 390px. Both fit without horizontal overflow. Keyboard Enter opened and closed a prompt, with its copy button available when open. These checks were sequential self-review.
