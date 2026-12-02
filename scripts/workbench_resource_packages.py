@@ -11,6 +11,11 @@ FIELDS = {
 }
 
 RESOURCE_FIELDS = {
+ 'skyscanner-design-video': [('Observed friction','What happened in which journey and cohort? Link the evidence.'),('Near-term measure','Choose an observable diagnostic and recording window.'),('Downstream outcome','Name the denominator, baseline and owner for the business or user outcome.'),('Test and interpretation','Describe an appropriate comparison and what would change your recommendation. Mark forecasts separately from measured effects.')],
+ 'theo-ui-review-video': [('Matched captures','Link baseline and candidate screenshots with the same task state, data, viewport and theme.'),('Evidence-backed finding','Name the location, issue, consequence and smallest coherent correction.'),('Verification','Exercise the affected task on the running interface and recapture the changed states.'),('Stop condition','Which acceptance checks or review time limit end the loop?')],
+ 'deya-creativity-video': [('First plausible idea','Sketch the obvious direction and name one assumption behind it.'),('A different premise','Change an assumption the brief leaves open and sketch a genuinely different option.'),('Comparison','Use the same real content for both. Which principle helps this audience and fits the constraints?'),('Small next step','What can you sketch, build or test before committing to the whole idea?')],
+ 'kole-interface-video': [('Task and cue','Name the user’s goal and what the current control suggests will happen.'),('Effort and context','Where does the system make the user remember, calculate or navigate away for information it already has?'),('Change proposal','Explain what to move, remove or reveal and why.'),('Interaction verification','Test the new path, keyboard access and the return state.')],
+ 'cannon-design-video': [('Real material','Link the approved content, audience need or writing sample.'),('Design choice','Which choice can you explain using the content, task or identity?'),('Copy edit','Remove empty commentary or replace it with a verified detail.'),('Check in context','Compare the change with the reference and confirm it helps the actual reader or user.')],
  'creative-tools-video': [('Repeated output','Which visual format needs several deliberate variations?'),('Output contract','Record final dimensions, content, editable source and export type.'),('Human controls','Which few parameters should a designer steer, and why?'),('Workspace boundary','What belongs in the control app versus the exported design?'),('Review','Inspect several variations at final size, including awkward real content.'),('Tool choice','Can the current project tools do this? Treat starter libraries as optional.')],
  'skill-creative-tool-builder': [('Output and authority','Name the final asset and existing brand or project rules.'),('Useful controls','Choose only parameters a human needs to steer.'),('Small working tool','Make one real output before expanding the interface.'),('Variation test','Try distinct settings and difficult content.'),('Separate inspection','Capture the workspace and inspect the export at final size.'),('Keep or refine','Save the best preset and remove controls that did not help.')],
  "oil-ui-source": [["Review mode","Choose read-only review, polish, redesign or exploration."],["Visual evidence","Record screenshot, viewport, state and concrete visual finding."],["Task evidence","Record the goal, actions and actual resulting state; label untested steps."],["Next correction","Name location, evidence, consequence and the smallest useful next check."]],
@@ -35,6 +40,12 @@ RESOURCE_FIELDS = {
 }
 
 RESOURCE_LINKS = {
+ 'skyscanner-design-video': [('Retention diagnostics (08:31)','https://www.youtube.com/watch?v=5yJYLrbvOYY&t=511s'),('Measuring a design change','../skills/product-context-review/references/design-outcome-measurement.md')],
+ 'theo-ui-review-video': [('Before and after (14:00)','https://www.youtube.com/watch?v=xq0eB8vxeqk&t=840s'),('Rating drift (20:12)','https://www.youtube.com/watch?v=xq0eB8vxeqk&t=1212s'),('Screenshot and task review','../skills/design-loop/references/screenshot-and-flow-review.md')],
+ 'deya-creativity-video': [('Beyond the first answer (11:28)','https://www.youtube.com/watch?v=qITpEEGskck&t=688s'),('Concept exercise','../skills/brand-art-direction/references/source-notes.md#finding-another-viable-concept')],
+ 'kole-interface-video': [('Navigation in context (06:09)','https://www.youtube.com/watch?v=NHOCPS1G1xw&t=369s'),('Screenshot and task review','../skills/design-loop/references/screenshot-and-flow-review.md')],
+ 'cannon-design-video': [('Defending design choices (26:46)','https://www.youtube.com/watch?v=TWP1c_m1Wpg&t=1606s'),('Screenshot and task review','../skills/design-loop/references/screenshot-and-flow-review.md')],
+ 'skill-design-loop': [('Screenshot and task review','../skills/design-loop/references/screenshot-and-flow-review.md')],
  'creative-tools-video': [('Workspace and output comparison (11:28)','https://www.youtube.com/watch?v=yXkJ85hvC5k&t=688s'),('Adapted skill','../skills/creative-tool-builder/SKILL.md'),('Optional Toolcraft source','https://github.com/pixel-point/toolcraft')],
  'skill-creative-tool-builder': [('Visual source and observed examples','https://www.youtube.com/watch?v=yXkJ85hvC5k'),('Optional Toolcraft source','https://github.com/pixel-point/toolcraft')],
  "oil-ui-source": [["Adapted review method","../skills/design-loop/references/screenshot-and-flow-review.md"], ["Source review and limits", "design-source-adoption.md"]],
@@ -49,8 +60,8 @@ RESOURCE_LINKS = {
  'brand-direction-video': [('Identity variations (07:55)', 'https://www.youtube.com/watch?v=UsXYxezOUMU&t=475s'), ('Source notes and boundaries', '../skills/brand-art-direction/references/source-notes.md')],
  't3-code-video': [('Provider workflows (05:00)', 'https://www.youtube.com/watch?v=uLGxb4F3SyI&t=300s'), ('Official installation and provider setup', 'https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md')],
  't3-code': [('Official installation and provider setup', 'https://github.com/pingdotgg/t3code/blob/main/docs/user/install.md'), ('Official license', 'https://github.com/pingdotgg/t3code/blob/main/LICENSE')],
- 'skill-brand-art-direction': [('Source notes and boundaries', '../skills/brand-art-direction/references/source-notes.md')],
- 'skill-product-context': [('Source lessons and adaptation', '../skills/product-context-review/references/source-lessons.md')],
+ 'skill-brand-art-direction': [('Source notes and boundaries', '../skills/brand-art-direction/references/source-notes.md'),('Deya’s concept exercise','https://www.youtube.com/watch?v=qITpEEGskck&t=688s')],
+ 'skill-product-context': [('Source lessons and adaptation', '../skills/product-context-review/references/source-lessons.md'),('Measuring a design change','../skills/product-context-review/references/design-outcome-measurement.md')],
  'skill-motion-graphics': [('Renderer and iteration notes', '../skills/motion-graphics/references/renderer-brief-iteration.md')],
 }
 

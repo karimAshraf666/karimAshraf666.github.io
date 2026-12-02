@@ -49,6 +49,7 @@
     'ux-patterns': ['UX patterns', ['UX patterns'], 'References for recurring interaction problems, with a worksheet to adapt each pattern.'],
     'plugins-tools': ['Plugins & tools', ['Plugins','Tools'], 'Tools for research, accessibility, design delivery and content production. Provider access and plans vary.'],
     reading: ['Articles & guides', ['Articles & guidance'], 'Research, guidance and source material to support a design decision.'],
+    videos: ['Video references', null, 'Talks and walkthroughs, each with a practical exercise and notes for applying it.'],
     saved: ['Saved resources', null, 'Your personal shortlist. Saved resources stay in this browser and can be exported.']
   };
   let currentView = 'library', industry = 'all', limit = 12;
@@ -97,6 +98,7 @@
       const haystack = `${card.textContent} ${card.dataset.type} ${card.dataset.industries}`.toLocaleLowerCase();
       return (industry === 'all' || card.dataset.industries.split(' ').includes(industry)) &&
         (!kinds || kinds.includes(card.dataset.type)) &&
+        (currentView !== 'videos' || card.hasAttribute('data-video')) &&
         (currentView !== 'saved' || store.saved.includes(card.dataset.resource)) &&
         terms.every((term) => haystack.includes(term));
     });

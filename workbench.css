@@ -26,9 +26,12 @@ html:has(body.bench-page) .bench-section { scroll-margin-top: 0; }
 .bench-intro p:not(.eyebrow) { max-width: 730px; color: var(--muted); margin: 16px 0 0; }
 .bench-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .bench-card { min-width: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--white); padding: 26px; }
+.bench-cover { display: block; width: 100%; height: auto; margin-bottom: var(--wb-s5); border-radius: var(--wb-radius); background: var(--wb-paper); }
 .bench-card h3 { margin: 14px 0 12px; font: 500 26px/1.18 var(--serif); letter-spacing: -.02em; }
 .bench-card p { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
 .bench-card .eyebrow { font-size: 10px; color: var(--bench-green); }
+.bench-resource[data-video] .eyebrow { margin-bottom: 0; }
+.bench-resource[data-video] h3 { margin-top: var(--wb-s2); }
 .bench-card .bench-rule { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
 .bench-card .bench-rule strong { color: var(--ink); }
 .bench-stack { grid-template-columns: repeat(4, minmax(0, 1fr)); }

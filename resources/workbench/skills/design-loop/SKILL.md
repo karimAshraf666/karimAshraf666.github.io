@@ -40,7 +40,8 @@ Measure. Don't describe.
 
 **Round 1: Build.** Build the piece. Render it and capture screenshots at real size
 (desktop + mobile for web, every key frame for motion). Use the browser preview / Playwright /
-the Claude Browser pane. **Never judge a design from its code.**
+the available browser tools. **Never judge a design from its code.** If rendering or
+screenshot tools are unavailable, request screenshots before calling the design final.
 
 **Critique.** Spawn the critics **in parallel, each with fresh context** (a new subagent
 that receives only: the reference, the brief, the screenshots, and its own rubric). Fresh
@@ -64,11 +65,12 @@ fidelity > brief > craft polish.
 **Repeat** until all critics PASS, or 4 rounds. If round 4 still fails, stop and show the
 user the remaining disagreements with screenshots. Do not keep looping silently.
 
-## Without subagents (Codex, ChatGPT, single-agent tools)
+## Without independent subagents
 
-Run each critic as a separate pass in sequence. Before each pass, restate: "I am the
-<name> critic. I have not seen the build reasoning. I judge only the screenshots against
-the reference and rubric." Write each verdict down before reading the next.
+Run each critic as a separate pass in sequence, judging the screenshots against the
+reference, brief and that critic's rubric. Set aside the build rationale and record each
+verdict before the next pass. Describe this as sequential self-review; do not claim fresh
+context or that the reviewer has not seen the build reasoning.
 
 ## Output
 

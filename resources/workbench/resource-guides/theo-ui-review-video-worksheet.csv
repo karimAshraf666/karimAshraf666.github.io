@@ -1,0 +1,10 @@
+﻿Section,Prompt,Response,Evidence,Owner,Next action
+Reference,Theo Browne compares revisions of T3 Code and shows why reviewer scores can change even when the screenshots stay the same.,https://www.youtube.com/watch?v=xq0eB8vxeqk,,,
+Team exercise,"Capture the same task, viewport and content before and after one focused change. Verify the strongest finding on the running interface.",,,,
+Review title,Name the bounded task.,,,,
+Owner and partners,"Who will do the work, review it and maintain the outcome?",,,,
+Matched captures,"Link baseline and candidate screenshots with the same task state, data, viewport and theme.",,,,
+Evidence-backed finding,"Name the location, issue, consequence and smallest coherent correction.",,,,
+Verification,Exercise the affected task on the running interface and recapture the changed states.,,,,
+Stop condition,Which acceptance checks or review time limit end the loop?,,,,
+Decision and next action,"What is agreed, what remains open, who owns it and when will it be reviewed?",,,,

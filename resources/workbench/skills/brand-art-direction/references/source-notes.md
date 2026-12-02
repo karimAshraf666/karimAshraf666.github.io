@@ -29,3 +29,9 @@ Karim's skills are not presented as Scher's stated process.
 - **Agent-ready design system:** govern tokens, component contracts and agent implementation.
 
 No example's palette, typeface, marks or client claims become Karim's standing taste.
+
+## Finding another viable concept
+
+Record the obvious first idea. Write what assumption it makes about the subject, audience or format, then deliberately change one assumption that the brief leaves open. Compare the smallest sketch that can reveal each principle on the same real content. Prefer the idea an audience can recognize and a team can adapt. Repeat only if the options still share the same underlying idea. For a direction that feels difficult to start, sketch just the most uncertain part before promising a full direction.
+
+Deya’s [I studied creativity for 365 days & here’s what I learned](https://www.youtube.com/watch?v=qITpEEGskck) discusses testing ideas in small attempts [08:05](https://www.youtube.com/watch?v=qITpEEGskck&t=485s), moving beyond the first plausible answer [11:28](https://www.youtube.com/watch?v=qITpEEGskck&t=688s), and shrinking the first action [15:48](https://www.youtube.com/watch?v=qITpEEGskck&t=948s). This exercise adapts those ideas for client art direction. Her journaling routine and publishing goals are personal practice. English auto-captions reviewed 2026-12-02.

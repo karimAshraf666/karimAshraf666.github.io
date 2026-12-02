@@ -1,5 +1,5 @@
 from pathlib import Path
-import html, json, zipfile, csv, io
+import html, json, zipfile, csv, io, re
 from workbench_resource_packages import build_resource_packages
 from portfolio_shell import simplify_workbench
 
@@ -177,6 +177,28 @@ design_source_resources = [
 ]
 resources.extend(design_source_resources)
 design_source_ids = {r[0] for r in design_source_resources}
+
+december_videos = [
+ ('skyscanner-design-video','Measuring design’s business impact','Articles & guidance','commerce saas banking shared','Gavin O’Carroll shows how Skyscanner uses diagnostic measures to investigate retention, market preference and design consistency.','Use when a team needs to explain how fixing specific friction might affect a business outcome.','Connect one observed problem to a team-owned measure, a downstream outcome and a test that could change the decision.','Public Hatch Conference talk','https://www.youtube.com/watch?v=5yJYLrbvOYY'),
+ ('theo-ui-review-video','Before-and-after UI critique','Articles & guidance','saas ai shared','Theo Browne compares revisions of T3 Code and shows why reviewer scores can change even when the screenshots stay the same.','Use when an existing interface needs a polish pass with clear acceptance checks.','Capture the same task, viewport and content before and after one focused change. Verify the strongest finding on the running interface.','Public video by Theo Browne','https://www.youtube.com/watch?v=xq0eB8vxeqk'),
+ ('deya-creativity-video','Finding a second viable concept','Articles & guidance','commerce saas ai shared','Deya reflects on creative exercises for moving past the first plausible answer and making a small start.','Use when early concepts keep expressing the same idea.','Write the first idea and the assumption behind it. Change one assumption and sketch both approaches with the same content.','Public video by Deya','https://www.youtube.com/watch?v=qITpEEGskck'),
+ ('kole-interface-video','Making interface patterns earn their place','Articles & guidance','commerce saas ai shared','Kole Jain examines how controls, defaults and navigation can make a familiar interface harder to use.','Use when a screen looks polished but still makes a routine task take extra thought or clicks.','Follow one real task and mark where someone has to infer a label, look up a value or navigate away for context.','Public video by Kole Jain','https://www.youtube.com/watch?v=NHOCPS1G1xw'),
+ ('cannon-design-video','The choices that make a design yours','Articles & guidance','commerce saas ai shared','Kevin Cannon examines forgettable writing and interfaces, and asks designers to explain what their choices do for the reader or user.','Use when a draft looks polished but could belong to any product.','Pick one visual choice and one line of copy. Explain their jobs in context, then replace either one that adds no meaning.','Public Hatch Conference talk','https://www.youtube.com/watch?v=TWP1c_m1Wpg'),
+]
+
+def is_video(resource):
+    return resource[8].startswith('https://www.youtube.com/watch?v=')
+
+first_video = next(i for i, resource in enumerate(resources) if is_video(resource))
+resources[first_video:first_video] = december_videos
+video_covers = {
+    'skyscanner-design-video': 'A paper flight path over raised measurement bars',
+    'theo-ui-review-video': 'Two overlapping metal interface plates',
+    'deya-creativity-video': 'Torn print offcuts assembled into a blue paper sculpture',
+    'kole-interface-video': 'Mechanical controls with a red position marker',
+    'cannon-design-video': 'A loupe examining a red accent on a paper grid',
+}
+december_ids = set(video_covers) | {'skill-product-context', 'skill-design-loop', 'skill-brand-art-direction'}
 packaged_skill_folders.update({
     "skill-ui-dimensional-spec": "ui-dimensional-spec",
     "skill-design-loop": "design-loop",
@@ -340,8 +362,8 @@ for name, text in templates.items():
     (KIT / name).write_text(text, encoding='utf-8')
 
 packages = build_resource_packages(KIT, resources)
-catalog = [dict(zip(['id','name','type','industries','purpose','when','practice','access','url'], r)) | packages[i] | ({'checked':'2026-11-07'} if r[0] in {'creative-tools-video','skill-creative-tool-builder'} else {'checked':'2026-11-05'} if r[0] in design_source_ids else {'checked':'2026-11-02'} if r[0] in video_integration_ids else {'checked':'2026-10-15'} if r[0] in claude_resource_ids else {}) for i,r in enumerate(resources)]
-(KIT / 'resource-catalog.json').write_text(json.dumps({'checked':'2026-10-12','catalogUpdated':'2026-11-07','resources':catalog}, indent=2, ensure_ascii=False), encoding='utf-8')
+catalog = [dict(zip(['id','name','type','industries','purpose','when','practice','access','url'], r)) | packages[i] | ({'checked':'2026-12-02'} if r[0] in december_ids else {'checked':'2026-11-07'} if r[0] in {'creative-tools-video','skill-creative-tool-builder'} else {'checked':'2026-11-05'} if r[0] in design_source_ids else {'checked':'2026-11-02'} if r[0] in video_integration_ids else {'checked':'2026-10-15'} if r[0] in claude_resource_ids else {}) for i,r in enumerate(resources)]
+(KIT / 'resource-catalog.json').write_text(json.dumps({'checked':'2026-10-12','catalogUpdated':'2026-12-02','resources':catalog}, indent=2, ensure_ascii=False), encoding='utf-8')
 with (KIT / 'resource-catalog.csv').open('w', newline='', encoding='utf-8-sig') as f:
     writer = csv.writer(f)
     writer.writerow(['Resource','Type','Industries','Purpose','When to use','Team practice','Access','Source URL','Human worksheet','CSV template','AI agent guide'])
@@ -369,9 +391,15 @@ for folder in packaged_skill_folders.values():
             if path.is_file(): z.write(path, path.relative_to(KIT / 'skills').as_posix())
 
 def esc(s): return html.escape(s, quote=True)
-cards = '\n'.join(f'''<article class="bench-card bench-resource" data-resource="{r[0]}" data-type="{esc(r[2])}" data-industries="{r[3]}">
- <p class="eyebrow">{esc(r[2])}</p><h3>{esc(r[1])}</h3><p>{esc(r[4])}</p>
- <div class="bench-links"><a data-source-link href="{esc(r[8])}" target="_blank" rel="noopener noreferrer">{'Get skill source' if r[2] == 'AI skills' else 'Open resource'} ↗<span class="visually-hidden">: {esc(r[1])}</span></a><button class="bench-favorite" type="button" aria-pressed="false" aria-label="Save {esc(r[1])}" hidden>☆</button></div>
+
+def cover_markup(resource_id):
+    if resource_id not in video_covers:
+        return ''
+    return f'<img class="bench-cover" src="assets/workbench/{resource_id}.webp" alt="{esc(video_covers[resource_id])}" width="900" height="384" loading="lazy" decoding="async" />'
+
+cards = '\n'.join(f'''<article class="bench-card bench-resource" data-resource="{r[0]}" data-type="{esc(r[2])}" data-industries="{r[3]}"{' data-video' if is_video(r) else ''}>
+ {cover_markup(r[0])}<p class="eyebrow">{'Video' if is_video(r) else esc(r[2])}</p><h3>{esc(r[1])}</h3><p>{esc(r[4])}</p>
+ <div class="bench-links"><a data-source-link href="{esc(r[8])}" target="_blank" rel="noopener noreferrer">{'Watch on YouTube' if is_video(r) else 'Get skill source' if r[2] == 'AI skills' else 'Open resource'} ↗<span class="visually-hidden">: {esc(r[1])}</span></a><button class="bench-favorite" type="button" aria-pressed="false" aria-label="Save {esc(r[1])}" hidden>☆</button></div>
  <details><summary>When to use &amp; team practice</summary><p>{esc(r[5])}</p><p><strong>Try with the team:</strong> {esc(r[6])}</p></details>
  <p class="bench-rule">{esc(r[7])}</p><div class="bench-resource-files"><a href="resources/workbench/resource-guides/{r[0]}-worksheet.html">Use team worksheet →<span class="visually-hidden">: {esc(r[1])}</span></a><a href="resources/workbench/resource-guides/{r[0]}-agent.md" download>Companion AI guide · MD ↓<span class="visually-hidden">: {esc(r[1])}</span></a></div>
 </article>''' for r in resources)
@@ -442,7 +470,10 @@ page = page.replace('<meta name="twitter:card"', '<link rel="alternate" type="te
 page = page.replace('Each resource includes a use case and a practical way to apply it with a team.', 'Each resource includes a human worksheet, a CSV template, and a Markdown working guide for AI agents.')
 page = page.replace('<p>Industry patterns, useful articles, UI kits and tools. ', '<p>Industry patterns, useful articles, UI kits, tools and AI design skills. ')
 page = page.replace('<a href="resources/workbench/README.md">Read the kit guide</a>', '<a href="resources/workbench/README.md">Read the kit guide</a><a href="resources/workbench/AGENT-INDEX.md">Browse AI agent guides →</a>')
-(ROOT / 'workbench.html').write_text(simplify_workbench(page), encoding='utf-8')
+page = simplify_workbench(page)
+for asset in ('workbench.css', 'workbench.js'):
+    page = re.sub(rf'{re.escape(asset)}\?v=[^"]+', f'{asset}?v=20261202', page)
+(ROOT / 'workbench.html').write_text(page, encoding='utf-8')
 
 # Add a consistent entry point without overwriting prior task changes.
 for path in ROOT.glob('*.html'):

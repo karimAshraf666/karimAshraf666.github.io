@@ -4,7 +4,7 @@ The workbench supports reusable product design work across banking/finance, B2B 
 
 ## Structure
 
-- Resource library: 67 references, industry/type/search filters, saved items, shortlist export and progressive disclosure. The "AI skills" type holds agent skills: 13 hosted in `resources/workbench/skills/` (also bundled as `design-ai-skills.zip`) and third-party skills linked at their source (GitHub or the author's post).
+- Resource library: industry and search filters, video references, saved items, shortlist export and progressive disclosure. The AI skills category includes hosted workflows in `resources/workbench/skills/` and third-party skills linked at their source.
 - Practical tools: editable interaction-state specification, evidence-oriented quality review and proposed decision brief. Drafts are browser-local and can be exported to the team's existing workspace.
 - Team kit: eight general templates, the AI design skills bundle, four AI prompt workflows, CSV/JSON catalogs and an AI-agent index.
 - Per-resource files: self-contained HTML human worksheet, CSV worksheet and Markdown agent guide, with required inputs, output structure and acceptance checks.
@@ -14,6 +14,8 @@ Third-party libraries and plugin assets are linked, not repackaged. Access notes
 The 2 November 2026 update adds source videos from Tyler Mommsen, Paula Scher, the product-context and Notion talks, and Theo's T3 Code walkthrough. Brand art direction and product context review have hosted skills with timestamped source notes. The motion skill includes renderer and iteration guidance. T3 Code has a separate tool entry linked to its official repository; provider access, usage limits and compute remain separate from its app license. These entries describe reusable practice without claiming past adoption or a completed local installation.
 
 ## Maintenance
+
+The 2 December 2026 playlist review added five video references and updated three existing skills. The covers in `assets/workbench/` are original editorial illustrations generated for the new references. The brief pairs each topic with a physical object on warm silver paper: a flight path and measurement bars, two interface plates, torn print offcuts, mechanical controls, and a loupe on a design grid. Covers are decorative. Titles, links, and exercises remain in text.
 
 Run `python scripts/build_workbench.py` after changing resources or templates in that file. `scripts/workbench_resource_packages.py` generates the human/agent packages. The builder regenerates workbench.html, resource files, catalogs and the ZIP; it does not change scoped CSS or JavaScript. It adds the navigation link only when missing. Preserve independent portfolio changes.
 

@@ -96,5 +96,6 @@ A completed working brief using the output template, with a concise explanation 
 - [CSV worksheet](skill-brand-art-direction-worksheet.csv)
 - [Resource catalog](../resource-catalog.json)
 - [Source notes and boundaries](../skills/brand-art-direction/references/source-notes.md)
+- [Deya’s concept exercise](https://www.youtube.com/watch?v=qITpEEGskck&t=688s)
 
 Third-party resources remain with their original authors. Summarize and link; do not reproduce paid kits or entire articles.

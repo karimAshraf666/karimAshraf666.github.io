@@ -1,6 +1,6 @@
 ---
 name: product-context-review
-description: Review a product feature, flow, or roadmap decision when adapting a competitor's approach, interpreting conflicting feedback, serving different markets, or choosing a rapid test under uncertainty. Decide what to keep, change, or test; skip routine implementation and translation-only edits.
+description: Review a product feature, flow, or roadmap decision when adapting a competitor's approach, interpreting feedback across markets, choosing a rapid test, or connecting design quality to a business outcome. Decide what to keep, change, or measure; skip routine implementation and translation-only edits.
 ---
 
 # Product context review
@@ -26,6 +26,8 @@ Use the project's approved context and components where available, including in 
 For an AI conversation or decision flow, also test whether people can tell what the system did, understand the basis of a material decision, take a clear next action, and recover from failure. Choose disclosure, explanation, consent, logs, and human routes from the actual task, risk, and verified requirements; a talk's fintech example is not a legal checklist for every product.
 
 ## Make it usable
+
+When a decision depends on the business impact of design, use [design outcome measurement](references/design-outcome-measurement.md) to connect an observable friction signal to a team-owned outcome and agree what evidence would support the claim.
 
 Match the requested deliverable. Advice can remain in the response; create or edit a project artifact when the task calls for one. Include only the decision-record details that help choose and verify the next action:
 

@@ -6,6 +6,7 @@ from collections import Counter
 def build_navigation(page):
     counts = Counter(html.unescape(t) for t in re.findall(r'data-type="([^"]+)"', page))
     total = sum(counts.values())
+    video_count = page.count(' data-video>')
     prompt_count = page.count('class="bench-prompt"')
     template_count = page.count('class="bench-template"')
     def category(route, label, count, extra=''):
@@ -18,6 +19,7 @@ def build_navigation(page):
       {category('ux-patterns','UX patterns',counts['UX patterns'])}
       {category('plugins-tools','Plugins &amp; tools',counts['Plugins']+counts['Tools'])}
       {category('reading','Articles &amp; guides',counts['Articles & guidance'])}
+      {category('videos','Video references',video_count)}
       {category('saved','Saved resources',0)}
       <p class="bench-nav-label">AI for design</p>
       {category('ai-skills','AI skills',counts['AI skills'],'class="bench-ai-link"')}
@@ -31,7 +33,7 @@ def build_navigation(page):
     hero = f'''<section class="bench-hero" aria-labelledby="bench-title"><p class="eyebrow">Karim Ashraf / Resources &amp; workflows</p><h1 id="bench-title">Design workbench</h1><p class="hero-deck">Patterns, tools and AI skills you can put to work. Find a reference, use a worksheet or take a workflow into your team.</p><div class="bench-start-links"><a href="#ai-skills" data-library-view="ai-skills">Browse {counts['AI skills']} AI skills <span aria-hidden="true">→</span></a><a href="#tools">Open practical tools <span aria-hidden="true">→</span></a><a href="resources/workbench/design-workbench-team-kit.zip" download>Download team kit <span aria-hidden="true">↓</span></a></div></section>'''
     page = re.sub(r'<section class="bench-hero".*?(?=<section class="bench-section" id="library")', lambda _: sidebar+'<div class="workbench-main">'+hero, page, count=1, flags=re.S)
     page = page.replace('<main>', '<main class="workbench-layout">', 1).replace('</main>', '</div></main>', 1)
-    anchors = ''.join(f'<span class="bench-route-anchor" id="{r}"></span>' for r in ['ai-skills','ui-kits','ux-patterns','plugins-tools','reading','saved'])
+    anchors = ''.join(f'<span class="bench-route-anchor" id="{r}"></span>' for r in ['ai-skills','ui-kits','ux-patterns','plugins-tools','reading','videos','saved'])
     intro = f'''{anchors}<div class="bench-library-heading"><div><h2 id="library-title" tabindex="-1">All resources</h2><p id="library-description">Browse {total} references, tools and skills. Each comes with a worksheet and an AI agent guide.</p></div><a class="bench-agent-index" href="resources/workbench/AGENT-INDEX.md">Index for AI agents <span aria-hidden="true">↗</span></a></div>'''
     page = re.sub(r'(<section class="bench-section" id="library"[^>]*>).*?(?=<div id="library-controls")', lambda m:m[1]+intro, page, count=1, flags=re.S)
     controls = '''<div id="library-controls" hidden><div class="library-search"><label class="bench-field" for="resource-search"><span class="visually-hidden">Search resources</span><input id="resource-search" type="search" placeholder="Search resources" autocomplete="off" /></label><label class="bench-field" for="resource-industry"><span class="visually-hidden">Industry</span><select id="resource-industry"><option value="all">Any industry</option><option value="banking">Banking &amp; finance</option><option value="saas">B2B SaaS</option><option value="commerce">Commerce</option><option value="ai">AI products</option><option value="shared">Shared practices</option></select></label></div><div class="bench-result-bar"><p id="resource-count" role="status" aria-live="polite"></p><button class="bench-small-button" id="clear-filters" type="button" hidden>Clear search &amp; industry</button><button class="bench-small-button" id="export-shortlist" type="button" hidden>Export saved list ↓</button></div></div>'''

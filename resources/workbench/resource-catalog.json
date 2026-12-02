@@ -1,6 +1,6 @@
 {
   "checked": "2026-10-12",
-  "catalogUpdated": "2026-11-07",
+  "catalogUpdated": "2026-12-02",
   "resources": [
     {
       "id": "confirmation",
@@ -339,6 +339,81 @@
       "agentGuide": "resource-guides/research-agent.md"
     },
     {
+      "id": "skyscanner-design-video",
+      "name": "Measuring design’s business impact",
+      "type": "Articles & guidance",
+      "industries": "commerce saas banking shared",
+      "purpose": "Gavin O’Carroll shows how Skyscanner uses diagnostic measures to investigate retention, market preference and design consistency.",
+      "when": "Use when a team needs to explain how fixing specific friction might affect a business outcome.",
+      "practice": "Connect one observed problem to a team-owned measure, a downstream outcome and a test that could change the decision.",
+      "access": "Public Hatch Conference talk",
+      "url": "https://www.youtube.com/watch?v=5yJYLrbvOYY",
+      "humanTemplate": "resource-guides/skyscanner-design-video-worksheet.html",
+      "csvTemplate": "resource-guides/skyscanner-design-video-worksheet.csv",
+      "agentGuide": "resource-guides/skyscanner-design-video-agent.md",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "theo-ui-review-video",
+      "name": "Before-and-after UI critique",
+      "type": "Articles & guidance",
+      "industries": "saas ai shared",
+      "purpose": "Theo Browne compares revisions of T3 Code and shows why reviewer scores can change even when the screenshots stay the same.",
+      "when": "Use when an existing interface needs a polish pass with clear acceptance checks.",
+      "practice": "Capture the same task, viewport and content before and after one focused change. Verify the strongest finding on the running interface.",
+      "access": "Public video by Theo Browne",
+      "url": "https://www.youtube.com/watch?v=xq0eB8vxeqk",
+      "humanTemplate": "resource-guides/theo-ui-review-video-worksheet.html",
+      "csvTemplate": "resource-guides/theo-ui-review-video-worksheet.csv",
+      "agentGuide": "resource-guides/theo-ui-review-video-agent.md",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "deya-creativity-video",
+      "name": "Finding a second viable concept",
+      "type": "Articles & guidance",
+      "industries": "commerce saas ai shared",
+      "purpose": "Deya reflects on creative exercises for moving past the first plausible answer and making a small start.",
+      "when": "Use when early concepts keep expressing the same idea.",
+      "practice": "Write the first idea and the assumption behind it. Change one assumption and sketch both approaches with the same content.",
+      "access": "Public video by Deya",
+      "url": "https://www.youtube.com/watch?v=qITpEEGskck",
+      "humanTemplate": "resource-guides/deya-creativity-video-worksheet.html",
+      "csvTemplate": "resource-guides/deya-creativity-video-worksheet.csv",
+      "agentGuide": "resource-guides/deya-creativity-video-agent.md",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "kole-interface-video",
+      "name": "Making interface patterns earn their place",
+      "type": "Articles & guidance",
+      "industries": "commerce saas ai shared",
+      "purpose": "Kole Jain examines how controls, defaults and navigation can make a familiar interface harder to use.",
+      "when": "Use when a screen looks polished but still makes a routine task take extra thought or clicks.",
+      "practice": "Follow one real task and mark where someone has to infer a label, look up a value or navigate away for context.",
+      "access": "Public video by Kole Jain",
+      "url": "https://www.youtube.com/watch?v=NHOCPS1G1xw",
+      "humanTemplate": "resource-guides/kole-interface-video-worksheet.html",
+      "csvTemplate": "resource-guides/kole-interface-video-worksheet.csv",
+      "agentGuide": "resource-guides/kole-interface-video-agent.md",
+      "checked": "2026-12-02"
+    },
+    {
+      "id": "cannon-design-video",
+      "name": "The choices that make a design yours",
+      "type": "Articles & guidance",
+      "industries": "commerce saas ai shared",
+      "purpose": "Kevin Cannon examines forgettable writing and interfaces, and asks designers to explain what their choices do for the reader or user.",
+      "when": "Use when a draft looks polished but could belong to any product.",
+      "practice": "Pick one visual choice and one line of copy. Explain their jobs in context, then replace either one that adds no meaning.",
+      "access": "Public Hatch Conference talk",
+      "url": "https://www.youtube.com/watch?v=TWP1c_m1Wpg",
+      "humanTemplate": "resource-guides/cannon-design-video-worksheet.html",
+      "csvTemplate": "resource-guides/cannon-design-video-worksheet.csv",
+      "agentGuide": "resource-guides/cannon-design-video-agent.md",
+      "checked": "2026-12-02"
+    },
+    {
       "id": "designdna-video",
       "name": "Consistent AI design with Design DNA",
       "type": "Articles & guidance",
@@ -578,7 +653,8 @@
       "url": "https://karimashraf666.github.io/resources/workbench/skills/design-loop/SKILL.md",
       "humanTemplate": "resource-guides/skill-design-loop-worksheet.html",
       "csvTemplate": "resource-guides/skill-design-loop-worksheet.csv",
-      "agentGuide": "resource-guides/skill-design-loop-agent.md"
+      "agentGuide": "resource-guides/skill-design-loop-agent.md",
+      "checked": "2026-12-02"
     },
     {
       "id": "skill-design-dna",
@@ -970,7 +1046,7 @@
       "humanTemplate": "resource-guides/skill-brand-art-direction-worksheet.html",
       "csvTemplate": "resource-guides/skill-brand-art-direction-worksheet.csv",
       "agentGuide": "resource-guides/skill-brand-art-direction-agent.md",
-      "checked": "2026-11-02"
+      "checked": "2026-12-02"
     },
     {
       "id": "skill-product-context",
@@ -985,7 +1061,7 @@
       "humanTemplate": "resource-guides/skill-product-context-worksheet.html",
       "csvTemplate": "resource-guides/skill-product-context-worksheet.csv",
       "agentGuide": "resource-guides/skill-product-context-agent.md",
-      "checked": "2026-11-02"
+      "checked": "2026-12-02"
     },
     {
       "id": "oil-ui-source",

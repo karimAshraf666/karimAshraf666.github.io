@@ -1,0 +1,10 @@
+﻿Section,Prompt,Response,Evidence,Owner,Next action
+Reference,"Kole Jain examines how controls, defaults and navigation can make a familiar interface harder to use.",https://www.youtube.com/watch?v=NHOCPS1G1xw,,,
+Team exercise,"Follow one real task and mark where someone has to infer a label, look up a value or navigate away for context.",,,,
+Review title,Name the bounded task.,,,,
+Owner and partners,"Who will do the work, review it and maintain the outcome?",,,,
+Task and cue,Name the user’s goal and what the current control suggests will happen.,,,,
+Effort and context,"Where does the system make the user remember, calculate or navigate away for information it already has?",,,,
+Change proposal,"Explain what to move, remove or reveal and why.",,,,
+Interaction verification,"Test the new path, keyboard access and the return state.",,,,
+Decision and next action,"What is agreed, what remains open, who owns it and when will it be reviewed?",,,,

@@ -37,3 +37,4 @@ Use the category links to browse, search to narrow a category, and Saved to keep
 ## Decision log
 - 2026-10-15: Use hash routes so AI skills and other collections can be shared without another page or client framework.
 - 2026-10-15: Put source actions before supporting guidance after independent review found the skill action too difficult to discover on mobile.
+- 2026-12-02: Add a Video references view over the same resource IDs. Show a cover when one exists and keep the title and YouTube action in text so scanning also works without images.

@@ -100,5 +100,6 @@ A completed working brief using the output template, with a concise explanation 
 - [Human worksheet](skill-design-loop-worksheet.html)
 - [CSV worksheet](skill-design-loop-worksheet.csv)
 - [Resource catalog](../resource-catalog.json)
+- [Screenshot and task review](../skills/design-loop/references/screenshot-and-flow-review.md)
 
 Third-party resources remain with their original authors. Summarize and link; do not reproduce paid kits or entire articles.

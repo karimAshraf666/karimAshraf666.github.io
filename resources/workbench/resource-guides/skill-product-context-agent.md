@@ -96,5 +96,6 @@ A completed working brief using the output template, with a concise explanation 
 - [CSV worksheet](skill-product-context-worksheet.csv)
 - [Resource catalog](../resource-catalog.json)
 - [Source lessons and adaptation](../skills/product-context-review/references/source-lessons.md)
+- [Measuring a design change](../skills/product-context-review/references/design-outcome-measurement.md)
 
 Third-party resources remain with their original authors. Summarize and link; do not reproduce paid kits or entire articles.

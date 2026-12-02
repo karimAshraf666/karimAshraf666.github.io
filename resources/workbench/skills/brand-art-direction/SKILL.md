@@ -43,6 +43,8 @@ marks, scale and colour. Explain why it belongs to this subject. A ticket becomi
 Scher's Berkeley Rep solution; the reusable lesson is to derive a recognisable operation
 from the subject, not to reuse tickets or letter tricks for every client. [3:07-4:44]
 
+If exploration keeps returning the same idea, use a brief [concept exercise](references/source-notes.md#finding-another-viable-concept) before refining it.
+
 **Judge scale and colour in context.** Show the type beside real content, imagery and the
 place it must live, rather than presenting an isolated logo as the whole identity.
 Compare actual display/body hierarchy, density, margins and colour coverage. Use measured
